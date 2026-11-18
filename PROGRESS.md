@@ -807,7 +807,52 @@ all passed
 ## S6 Full checks: half done
 
 - [x] `checks.js` after every step, last after S5: 40 PASS, exit 0 (`sim/results/cc-checks-revive.log`). Ship build 1.1.0 passes its scans.
-- [ ] `fast.js` all 20 levels x 2 bots x 100 runs: **stopped by the system for low memory after 1 of 40 batches** (`sim/results/cc-fast-s6.log`: level 1 average, 0 errors). Not restarted, per the standing rule; `fast.js` resumes from its file when Tony says go.
+- [x] `fast.js` all 20 levels x 2 bots x 100 runs. First stopped by the system for low memory after 1 of 40 batches; resumed on Tony's yes (2026-11-18), completed: **40 of 40 batches, 0 page errors** (`sim/results/cc-fast-s6.log`, `.json`). Against the 11-16 run on the build before today's work (`sim/results/cc-fast-s6-compare.txt`):
+```
+profile  lvl  win crash wall err | 11-16 win | diff
+average    1   99     0    1   0 |    99 | 0
+average    2  100     0    0   0 |    98 | 2
+average    3   96     0    4   0 |    94 | 2
+average    4   94     0    6   0 |    94 | 0
+average    5   91     0    9   0 |    91 | 0
+average    6   91     0    9   0 |    91 | 0
+average    7   93     0    7   0 |    93 | 0
+average    8   86     2   12   0 |    86 | 0
+average    9   75     3   22   0 |    75 | 0
+average   10   80     0   20   0 |    80 | 0
+average   11   77     4   19   0 |    70 | 7
+average   12   80     3   17   0 |    80 | 0
+average   13   77     6   17   0 |    77 | 0
+average   14   77     9   14   0 |    77 | 0
+average   15   75     5   20   0 |    75 | 0
+average   16   69    12   19   0 |    69 | 0
+average   17   57    12   31   0 |    57 | 0
+average   18   64    10   26   0 |    64 | 0
+average   19   54    16   30   0 |    54 | 0
+average   20   53    28   19   0 |    53 | 0
+casual     1   96     0    4   0 |    94 | 2
+casual     2   89     0   11   0 |    89 | 0
+casual     3   83     0   17   0 |    83 | 0
+casual     4   72     0   28   0 |    74 | -2
+casual     5   62     0   38   0 |    57 | 5
+casual     6   61     0   39   0 |    68 | -7
+casual     7   60     0   40   0 |    60 | 0
+casual     8   62     3   35   0 |    59 | 3
+casual     9   39     5   56   0 |    44 | -5
+casual    10   41     1   58   0 |    43 | -2
+casual    11   37     5   58   0 |    37 | 0
+casual    12   60     8   32   0 |    60 | 0
+casual    13   39     7   54   0 |    39 | 0
+casual    14   39     9   52   0 |    39 | 0
+casual    15   46     6   48   0 |    30 | 16
+casual    16   28    13   59   0 |    28 | 0
+casual    17   29    11   60   0 |    29 | 0
+casual    18   18    25   57   0 |    18 | 0
+casual    19   31    22   47   0 |    31 | 0
+casual    20   16    18   66   0 |    16 | 0
+batches 40 ; page errors 0 ; mean diff 0.5 ; worst 16
+```
+Reading: `fast.js` seeds each batch by level and bot (`ff.reseed(level * 1000 + ...)`), so 29 of 40 batches reproduce the 11-16 numbers exactly: today's five changes left the game's play untouched there, as intended (the bots never see the second chance: Bridge's mock reports no rewarded ads). 11 batches differ (worst casual level 15, +16 points; mean +0.5). I have not found why those 11 do not reproduce; a seeded run should not drift, so this is an open question, not a result. Bots are not players (no tuning from this).
 
 ## S7 Not started: Tony plays before anything goes to Sandbox. No push, no upload.
 
