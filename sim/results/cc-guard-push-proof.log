@@ -1,0 +1,23 @@
+PASS exit 0 (want 0)  git push origin claude/task-1-letter-002
+PASS exit 0 (want 0)  git push
+PASS exit 0 (want 0)  git push origin HEAD
+PASS exit 0 (want 0)  git status && git push origin claude/task-1-letter-002
+PASS exit 0 (want 0)  git log --oneline -3
+PASS exit 0 (want 0)  echo push main
+PASS exit 0 (want 0)  git push --dry-run origin claude/task-1-letter-002
+PASS exit 2 (want 2)  git push origin main
+PASS exit 2 (want 2)  git push upstream claude/task-1-letter-002
+PASS exit 2 (want 2)  git push origin HEAD:main
+PASS exit 2 (want 2)  git push origin claude/task-1-letter-002:main
+PASS exit 2 (want 2)  git push -f origin claude/task-1-letter-002
+PASS exit 2 (want 2)  git push --force origin claude/task-1-letter-002
+PASS exit 2 (want 2)  git push --all
+PASS exit 2 (want 2)  git push --mirror origin
+PASS exit 2 (want 2)  git push origin :claude/task-1-letter-002
+PASS exit 2 (want 2)  git push origin +claude/task-1-letter-002
+PASS exit 2 (want 2)  git push https://github.com/slickboy414-prog/Highway-overtake-.git main
+PASS exit 2 (want 2)  git add x && git push origin master
+PASS exit 2 (want 2)  git -C . push origin main
+PASS exit 2 (want 2)  git push origin some-other-branch
+PASS exit 2 (want 2)  git push --delete origin claude/task-1-letter-002
+22 cases x 2 tools: all passed

@@ -21,3 +21,7 @@ memory/
 # Build output, made by tools/ship/build.js
 dist/
 gate-highway-*.zip
+# Claude Code setup and the chat session's research: kept on this PC, not in the public repo (D-011, D-020)
+CLAUDE.md
+.claude/
+research/

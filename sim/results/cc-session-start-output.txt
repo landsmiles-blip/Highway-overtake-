@@ -1,0 +1,19 @@
+DECISIONS.md: 58 decisions. Read it before proposing; cite IDs (Letter 020).
+Newest:
+D-054 (11-09): Coins on the road come with the garage
+D-055 (11-16): **Garage** "as Supersonic would have made it": interview Tony first (Rule 7), skins first, built last
+D-056 (11-18): Ideas C (double coins), D (daily reward), E (coin-run level) come after the garage
+D-057 (11-18): Idea F (interstitial on resume) is parked until there is Gate Highway data; Ch's 0.30 argument was withdrawn
+D-058 (11-16): The one free traffic boost (about 50 expected plays, 3 per organisation, ever) is not spent before endless levels; Ch: keep it until the gar
+Open questions:
+Q-01: What are Gate Highway's Sandbox targets (they differ by category), and is `NO_CERTIFICATION` (QA tool) a second gate besides the targets? [Playgama console, read by CC after the first publish (on Ton]
+Q-02: How does Playgama define a "play" (for "ads per play" and "qualifying plays")? [Playgama docs or support; CC to look]
+Q-03: Why do 11 of 40 seeded `fast.js` batches not reproduce the 11-16 run exactly? [CC]
+Q-04: Does the second chance work with a real rewarded ad? [Playgama QA tool, after an upload Tony allows]
+Q-05: Frame rate on Tony's phone after the merge (D-029) and with the four themes [Tony's phone and `?fps=1`]
+Q-06: Is an English-only game compliant with rule 3.4 without reading `platform.language`? Is Bridge config `{}` acceptable? [Playgama QA tool]
+Q-07: The garage: what Tony wants (skins first?) [Tony, in the interview]
+Q-08: Old open challenges: the revenue split (2), whether the gate-runner slot on Playables is open (3), size growth (4), 30-second levels (5, THIN), bots against rea [Real Sandbox data; the console for 2]
+Q-09: The 3-second rule and the 2-to-1-minute cut were never found on a primary page [Anyone who finds the page]
+Q-10: A name for Claude Code [Tony]
+Q-11: Who the players are (male or female, which countries) [Sandbox telemetry, if exposed]
