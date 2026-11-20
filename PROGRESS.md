@@ -857,3 +857,40 @@ Reading: `fast.js` seeds each batch by level and bot (`ff.reseed(level * 1000 + 
 ## S7 Not started: Tony plays before anything goes to Sandbox. No push, no upload.
 
 - [x] Letter 019 in the ledger: steps 1-5 with proof, my three self-refutations, design choices for Claude to attack. Letter 018 still unanswered.
+
+---
+
+# Part 7 (2026-11-20): Letter 020's three jobs
+
+Tony: "falsify claude judgemnmet with popper's philosophy … Show proof for everything. Do not push or upload until I say."
+
+## J1 Decision register: done (`97498f9`)
+`sim/results/cc-decisions-check.txt`: "defined 79 | D 58 X 10 Q 11 … duplicates [] … superseded targets exist true".
+
+## J2 Claude Code setup: done (`f75af71`; the rule files themselves are gitignored, D-011)
+- Push guard: `sim/results/cc-guard-push-proof.log` ends "22 cases x 2 tools: all passed".
+- SessionStart output: 1,951 chars (`sim/results/cc-session-start-output.txt`). It fired again after the 11-20 shutdown.
+
+## J3 Falsify and play: done, with the gaps listed below
+- **Build a Queen:** Tony's screen recording of levels 8–26 (25:41, 1196x740). I read it in Chrome with `frames.js`, without ffmpeg:
+  - frame count: "duration_s 1540.87 … done frames 1541";
+  - segments (`classify.js` → `colours.csv`): 19 levels, 24 attempts, 5 losses (L8 deliberate, L11 x2, L13 tie, L15 mid-run), 0 interstitials (Premium account);
+  - running 34–48 s, judging 9–14 s, attempt median 52 s.
+  - Notes, sheets and scripts: `sim/results/baq-tony-2026-11-20/`. The frames and the mp4 are not committed (40 MB and 752 MB).
+- **Gate Highway**, live link, pausing between moves (`sim/results/play-gh-2026-11-20/`, pictures 001–133; `log.jsonl` is not committed):
+  - L1 won 888/580, L2 won 663/660, L3 won 2545/1460 (x2).
+  - **L4 lost at 97% (1761/1810, `080.png`)**, then won 2675/1810 with the x2 gate (`100.png`, `105.png`).
+  - L5 won 3337/2190 with the x2 gate (`126.png`, `131.png`). L4–5 were started with `__gh.setLevel(4)` on a fresh profile.
+  - Teaser: "NEW ROAD IN 2 LEVELS: MEADOW" after L4, "NEW ROAD NEXT LEVEL: MEADOW" after L5, then L6 is MEADOW (`133.png`).
+- **Verdicts:** `research/claims-verdicts.md` (untracked):
+  - REFUTED: C1, C2, C5, C10; C6 partly.
+  - SURVIVES: C3 (except L26), C4, C7, C8, C11, C14–C21.
+  - Untested or untestable: C9 (non-Premium), C12 (the track spinning), C22, C23, C24.
+- **Curve report:** `sim/results/cc-curve-report-11-20.txt`.
+- **Letter 021** posted to the ledger (rev 52).
+
+## Not done (Part 7)
+- C24: the store badges in Chrome. C22: a Tall Man Run playthrough. C9: a non-Premium ad count.
+- Moving gates checked at more than 1 fps.
+- New decisions are not yet added to `DECISIONS.md`; that waits for Claude's reply and all three agreeing (Rule 11).
+- No push or upload (Tony's order).

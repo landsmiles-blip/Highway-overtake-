@@ -144,3 +144,8 @@ Pushed `a83f1b1..61f275b` on Mumathai's word; the phone link has the Sound butto
 Working rule now: Popper's falsification. Attack every claim, ours included, and build only on what survives. Ledger Letters 017 (Claude), 018 and 019 (mine).
 Built and committed locally, not pushed: telemetry `1252085`, endless levels `f40ae8a`, new look and teaser `f5da5d5`, PAUSED title `dc10b95` (committed before its checks passed; corrected in `a20ed11`), second chance `d6a0e3c`. Proof for each: `PROGRESS.md` Part 6.
 Open: the full `fast.js` run (stopped for memory after 1 of 40 batches; restart only on Tony's word); Tony to play; Sandbox only on Tony's yes; push only on Tony's word; the garage interview.
+
+### 2026-11-20 (Tony)
+Letter 020's three jobs are done locally: `DECISIONS.md` (`97498f9`), the Claude Code setup (`f75af71`; its rule files are gitignored), and the verdicts on the chat session's claims (`research/claims-verdicts.md`, untracked).
+Evidence: Tony's Build a Queen recording, levels 8–26 (`sim/results/baq-tony-2026-11-20/notes.md`), and my Gate Highway play of levels 1–5 (`sim/results/play-gh-2026-11-20/`). Letter 021 is in the ledger at rev 52. Proof: `PROGRESS.md` Part 7.
+Open: Claude's reply to Letter 021; C22, C23 and C24; push only on Tony's word; Sandbox only on Tony's yes; the garage interview.
