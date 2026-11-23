@@ -1654,6 +1654,11 @@
   function levelPace(cfg){ return Math.max(0.08, Math.min(1, (levelStartZ - player.z) / cfg.lengthZ)); }
   function multiLaneChance(lv){ return levelCfg(lv).multiLane; }
   let gateIndex = 0;        // which gate line of this level we are on
+  // Catch-up x2 (Letter 024 option A; Tony: "Before Sandbox"): on these layouts the bot won 0-5% without
+  // the one x2 door (sim/results/cc-x2-arms*.log). If that door is missed, the next line to appear offers x2
+  // again, once. A player who took x2 sees no change.
+  const X2_CATCHUP_SLOTS = [10, 16, 17, 18, 19, 20];
+  let x2LineId = -1, x2Missed = false, x2CatchupDone = false;
 
   // How much mass it takes to plough through each kind of traffic instead
   // of dying on it. This is where growth gets felt second to second.
@@ -1771,7 +1776,7 @@
     levelStartZ = 0;
     gateSpacing = cfg.lengthZ / (cfg.gateCount + 1);
     nextGateZ = -Math.min(26, gateSpacing);   // first gate lands ~2s in
-    gateIndex = 0;
+    gateIndex = 0; x2LineId = -1; x2Missed = false; x2CatchupDone = false;
     spawnTimer = 0.6; padTimer = 120;
     idCounter = 0; shakeTime = 0;
     {
@@ -2348,7 +2353,10 @@
   function spawnGatePair(zAt, lineIndex){
     const cfg = levelCfg(level);
     const G = gatesForLevel(level);
-    const isMulLine = (lineIndex === cfg.mulLine);
+    let isMulLine = (lineIndex === cfg.mulLine);
+    if (!isMulLine && x2Missed && !x2CatchupDone && X2_CATCHUP_SLOTS.indexOf(layoutSlot(level)) >= 0){
+      isMulLine = true; x2CatchupDone = true;
+    }
 
     // three doors. On the x2 line the choice is "+big or double it", which
     // flips on current mass - that is the decision the game is built on.
@@ -2383,6 +2391,7 @@
     zAt = bestZ;
 
     const lineId = ++gateLineId;
+    if (isMulLine) x2LineId = lineId;
     for (let lane = 0; lane < LANES; lane++){
       const def = defs[lane];
       const group = makeGateMesh(def);
@@ -2868,6 +2877,7 @@
         g.used = true;
         popRing(g.x, g.z, g.def.good);
         const takenLine = g.lineId;
+        if (takenLine === x2LineId && g.def.kind !== 'mul') x2Missed = true;
         window.__lineTakes = window.__lineTakes || {};
         window.__lineTakes[takenLine] = (window.__lineTakes[takenLine] || 0) + 1;
         window.__lastLine = takenLine;
@@ -2878,6 +2888,7 @@
         break;
       }
       if(g.z > player.z + 12){
+        if (g.lineId === x2LineId) x2Missed = true;   // the x2 line was driven past without a door
         window.__lineTakes = window.__lineTakes || {};
         if(!window.__lineTakes[g.lineId]){
           window.__skipped = (window.__skipped || 0) + 1;

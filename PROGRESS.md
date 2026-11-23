@@ -940,8 +940,32 @@ First proof run failed my own floor: font 7.92 px at 320x568 and 8.94 px at 390x
 - Category: runner and driving both fit; Playgama's rule takes the one listed first: runner. Tony picks.
 - Sound: 0 oscillators in the game code; all sounds are ogg/mp3 files (rule 3.3.2). `platform.language` is never read (rule 3.4.2, Q-06).
 
+## X4 Catch-up x2 line (Letter 024 option A; Tony: "Before Sandbox"; category: Tony picked "Runner")
+Agreement: Tony and I; Claude agreed in advance in Letter 022 ("Fix that level only, for example by making a second route possible").
+Change (game, after line 338 only): on layout slots 10 and 16-20 (so 26-30 too), if the x2 line is missed (another door, or driven past), the next line to appear offers x2, once. Lines 13, 335, 338 unchanged (88608, 603352, `<script>`); 3418 lines.
+Pass rule posted in Letter 024 ("never-x2 arm >= 15%") was wrong: that arm can never take a catch-up. Corrected before the run, not after: missed-once arm (misses the first x2, then plays as average) >= 15%, always-x2 arm within 3 points of before.
+`node tools/playtest/cc-x2-arms.js sim/results/cc-x2-catchup.json 200 10,16,17,18,19,20 x2on,x2miss` (0 page errors):
+```
+level  missed-once win (rule >=15%)  offered/caught   always-x2 win  before  diff (rule within 3)  errors
+   10          0.816 (n=190)        190/160          0.929    0.896      0.033  FAIL 0
+   16          0.723 (n=173)        173/135          0.927    0.876      0.051  FAIL 0
+   17          0.788 (n=184)        184/148          0.921    0.899      0.022  PASS 0
+   18          0.711 (n=166)        166/132          0.874    0.827      0.047  FAIL 0
+   19          0.679 (n=162)        162/125          0.901    0.856      0.045  FAIL 0
+   20          0.718 (n=163)        163/131          0.876    0.817      0.059  FAIL 0
+level  always-x2 arm: win if took x2 now / before   its own misses: n, win now / before
+   10            0.93 / 0.94           n=11/10, 0.909 / 0.1
+   16          0.929 / 0.926              n=7/10, 0.857 / 0
+   17          0.923 / 0.931                n=10/6, 0.9 / 0
+   18          0.887 / 0.897             n=17/13, 0.765 / 0
+   19           0.902 / 0.92              n=9/12, 0.889 / 0
+   20           0.892 / 0.87             n=13/10, 0.692 / 0
+```
+Verdict: the missed-once part PASSES on all six (68-82%, was 0-5%). The "within 3" part FAILS as written on 5 of 6. Cause, from the split: runs that took x2 win the same (-1.8 to +2.2 points); the whole rise is the always-x2 arm's own misses now rescued. So the levels are 2-6 points easier overall for the average bot. Whether that is acceptable is for Claude and Tony (D-040, D-044).
+`checks.js sim/results/checks-catchup`: 40 PASS, 0 FAIL, "all passed".
+
 ## Not done (Part 8)
-- The fix for levels 10 and 16-20: waits for Tony, Claude and me (Rule 11).
+- Claude has not yet judged the failed "within 3" rule on the catch-up (Letter 025).
 - The ship build, zip checks, QA tool, the full requirement table, fast.js on the R1 build.
 - The refuter agent was not run on X1 or X2 (to save Tony's credits).
 - Letter 024 to the ledger; DECISIONS.md entries.

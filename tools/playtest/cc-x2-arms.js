@@ -2,6 +2,8 @@
 // Two forced arms of the average bot on the same seeds:
 //   A "x2on"  : always sees that x2 is worth double (insight 1)
 //   B "x2off" : never sees it (insight 0), so it takes the best + door, like a player who misses x2
+//   C "x2miss": misses the first x2 line (insight 0), then plays as the average bot (insight 0.85): the player
+//              the catch-up line (Letter 024 option A) is for. `caught` = a second doubling on a later x2 line.
 // Everything else is the average profile (misreads, reaction, steering), so a misread can still
 // land on x2 in arm B; each run records whether x2 was really taken.
 // Runs that crash before the x2 line are dropped (x2 cannot have decided them).
@@ -17,11 +19,13 @@ function runBatch({ level, arm, runs }) {
   const P = window.__botProfiles;
   P.x2on = Object.assign({}, P.average, { x2: 1 });
   P.x2off = Object.assign({}, P.average, { x2: 0 });
+  P.x2miss = Object.assign({}, P.average, { x2: 0 });
   const bot = window.__botMake(arm);
   ff.reseed(level * 1000 + 17);            // same seed in both arms
   for (let r = 0; r < runs; r++) {
+    if (arm === 'x2miss') P.x2miss.x2 = 0;
     bot.reset(); g.setLevel(level);
-    let steps = 0, lastMass = g.mass, zEnd = 0, x2z = null, reached = false, took = false, massAtLine = null;
+    let caught = false, offered = false, steps = 0, lastMass = g.mass, zEnd = 0, x2z = null, reached = false, took = false, massAtLine = null;
     const bz = g.barricadeZ;
     while (g.state === 'playing' && steps < MAX_STEPS) {
       ff.step(DT); bot.tick(DT); steps++;
@@ -33,24 +37,27 @@ function runBatch({ level, arm, runs }) {
         reached = true; massAtLine = lastMass;
         const ratio = g.mass / Math.max(1, lastMass);
         took = ratio > 1.98 && ratio < 2.02;
-      }
+        if (arm === 'x2miss') P.x2miss.x2 = P.average.x2;
+      } else if (reached && hasX2 && !offered) offered = true;
+      if (offered === true && !hasX2) { const q = g.mass / Math.max(1, lastMass); caught = q > 1.98 && q < 2.02; offered = 'gone'; }
       lastMass = g.mass; zEnd = g.playerZ;
     }
     const need = g.need, nearWall = bz !== null && Math.abs(zEnd - bz) < 12;
-    rows.push({ win: nearWall && lastMass >= need, crash: !nearWall, reached, took, mass: lastMass, need, massAtLine });
+    rows.push({ win: nearWall && lastMass >= need, crash: !nearWall, reached, took, offered: !!offered, caught, mass: lastMass, need, massAtLine });
     for (let i = 0; i < 3; i++) ff.step(DT);
   }
   return rows;
 }
 
 (async () => {
-  const [out, runsS, levelsS] = process.argv.slice(2);
+  const [out, runsS, levelsS, armsS] = process.argv.slice(2);
+  const ARMS = (armsS || 'x2on,x2off').split(',');
   const runs = Number(runsS || 200);
   const levels = (levelsS || '3,4,5,6,7,8,9,10').split(',').map(Number);
   const results = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : [];
   const have = new Set(results.map(r => r.arm + ':' + r.level));
   const jobs = [];
-  for (const level of levels) for (const arm of ['x2on', 'x2off']) if (!have.has(arm + ':' + level)) jobs.push({ level, arm, runs });
+  for (const level of levels) for (const arm of ARMS) if (!have.has(arm + ':' + level)) jobs.push({ level, arm, runs });
   const browser = await launch({ headless: true });
   const page = await phonePage(browser); await openFast(page, 1000);
   const t0 = Date.now(); const failed = [];
@@ -68,6 +75,7 @@ function runBatch({ level, arm, runs }) {
       tookX2: tookRows.length, win: rate(kept, x => x.win), wallFail: rate(kept, x => !x.win && !x.crash), crashAfter: rate(kept, x => x.crash),
       winIfTook: rate(tookRows, x => x.win), winIfMissed: rate(missRows, x => x.win), nMissed: missRows.length,
       medianMassOverNeed: kept.length ? +kept.map(x => x.mass / x.need).sort((a, b) => a - b)[kept.length >> 1].toFixed(2) : null,
+      offered: kept.filter(x => x.offered).length, caught: kept.filter(x => x.caught).length,
       errors: page.errors.length
     };
     if (page.errors.length) { s.errorText = page.errors[0].slice(0, 300); failed.push(job.arm + ' level ' + job.level); }
