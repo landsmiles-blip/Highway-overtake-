@@ -1,0 +1,32 @@
+{"level":11,"arm":"x2on","runs":200,"need":6530,"crashBeforeLine":9,"kept":191,"tookX2":179,"win":0.901,"wallFail":0.099,"crashAfter":0,"winIfTook":0.955,"winIfMissed":0.083,"nMissed":12,"medianMassOverNeed":1.51,"errors":0}  [38s]
+{"level":11,"arm":"x2off","runs":200,"need":6530,"crashBeforeLine":14,"kept":186,"tookX2":4,"win":0.172,"wallFail":0.828,"crashAfter":0,"winIfTook":0.75,"winIfMissed":0.159,"nMissed":182,"medianMassOverNeed":0.95,"errors":0}  [97s]
+{"level":12,"arm":"x2on","runs":200,"need":7430,"crashBeforeLine":9,"kept":191,"tookX2":186,"win":0.948,"wallFail":0.052,"crashAfter":0,"winIfTook":0.957,"winIfMissed":0.6,"nMissed":5,"medianMassOverNeed":1.59,"errors":0}  [137s]
+{"level":12,"arm":"x2off","runs":200,"need":7430,"crashBeforeLine":6,"kept":194,"tookX2":3,"win":0.495,"wallFail":0.505,"crashAfter":0,"winIfTook":1,"winIfMissed":0.487,"nMissed":191,"medianMassOverNeed":1,"errors":0}  [205s]
+{"level":13,"arm":"x2on","runs":200,"need":9870,"crashBeforeLine":14,"kept":186,"tookX2":179,"win":0.909,"wallFail":0.091,"crashAfter":0,"winIfTook":0.939,"winIfMissed":0.143,"nMissed":7,"medianMassOverNeed":1.56,"errors":0}  [253s]
+{"level":13,"arm":"x2off","runs":200,"need":9870,"crashBeforeLine":16,"kept":184,"tookX2":6,"win":0.212,"wallFail":0.788,"crashAfter":0,"winIfTook":0.833,"winIfMissed":0.191,"nMissed":178,"medianMassOverNeed":0.95,"errors":0}  [328s]
+{"level":14,"arm":"x2on","runs":200,"need":11600,"crashBeforeLine":11,"kept":189,"tookX2":179,"win":0.899,"wallFail":0.101,"crashAfter":0,"winIfTook":0.95,"winIfMissed":0,"nMissed":10,"medianMassOverNeed":1.57,"errors":0}  [382s]
+{"level":14,"arm":"x2off","runs":200,"need":11600,"crashBeforeLine":12,"kept":188,"tookX2":6,"win":0.25,"wallFail":0.75,"crashAfter":0,"winIfTook":1,"winIfMissed":0.225,"nMissed":182,"medianMassOverNeed":0.96,"errors":0}  [460s]
+{"level":15,"arm":"x2on","runs":200,"need":13800,"crashBeforeLine":24,"kept":176,"tookX2":168,"win":0.875,"wallFail":0.125,"crashAfter":0,"winIfTook":0.917,"winIfMissed":0,"nMissed":8,"medianMassOverNeed":1.57,"errors":0}  [511s]
+{"level":15,"arm":"x2off","runs":200,"need":13800,"crashBeforeLine":13,"kept":187,"tookX2":2,"win":0.278,"wallFail":0.722,"crashAfter":0,"winIfTook":1,"winIfMissed":0.27,"nMissed":185,"medianMassOverNeed":0.97,"errors":0}  [591s]
+{"level":16,"arm":"x2on","runs":200,"need":17380,"crashBeforeLine":15,"kept":185,"tookX2":175,"win":0.876,"wallFail":0.124,"crashAfter":0,"winIfTook":0.926,"winIfMissed":0,"nMissed":10,"medianMassOverNeed":1.49,"errors":0}  [653s]
+{"level":16,"arm":"x2off","runs":200,"need":17380,"crashBeforeLine":16,"kept":184,"tookX2":6,"win":0.033,"wallFail":0.967,"crashAfter":0,"winIfTook":0.833,"winIfMissed":0.006,"nMissed":178,"medianMassOverNeed":0.91,"errors":0}  [737s]
+{"level":17,"arm":"x2on","runs":200,"need":21890,"crashBeforeLine":21,"kept":179,"tookX2":173,"win":0.899,"wallFail":0.101,"crashAfter":0,"winIfTook":0.931,"winIfMissed":0,"nMissed":6,"medianMassOverNeed":1.48,"errors":0}  [789s]
+{"level":17,"arm":"x2off","runs":200,"need":21890,"crashBeforeLine":26,"kept":174,"tookX2":3,"win":0.04,"wallFail":0.96,"crashAfter":0,"winIfTook":1,"winIfMissed":0.023,"nMissed":171,"medianMassOverNeed":0.92,"errors":0}  [874s]
+{"level":18,"arm":"x2on","runs":200,"need":27560,"crashBeforeLine":32,"kept":168,"tookX2":155,"win":0.827,"wallFail":0.161,"crashAfter":0.012,"winIfTook":0.897,"winIfMissed":0,"nMissed":13,"medianMassOverNeed":1.37,"errors":0}  [927s]
+{"level":18,"arm":"x2off","runs":200,"need":27560,"crashBeforeLine":32,"kept":168,"tookX2":5,"win":0.03,"wallFail":0.97,"crashAfter":0,"winIfTook":1,"winIfMissed":0,"nMissed":163,"medianMassOverNeed":0.87,"errors":0}  [1015s]
+{"level":19,"arm":"x2on","runs":200,"need":34710,"crashBeforeLine":26,"kept":174,"tookX2":162,"win":0.856,"wallFail":0.144,"crashAfter":0,"winIfTook":0.92,"winIfMissed":0,"nMissed":12,"medianMassOverNeed":1.3,"errors":0}  [1076s]
+{"level":19,"arm":"x2off","runs":200,"need":34710,"crashBeforeLine":26,"kept":174,"tookX2":3,"win":0.011,"wallFail":0.989,"crashAfter":0,"winIfTook":0.667,"winIfMissed":0,"nMissed":171,"medianMassOverNeed":0.81,"errors":0}  [1179s]
+{"level":20,"arm":"x2on","runs":200,"need":43720,"crashBeforeLine":36,"kept":164,"tookX2":154,"win":0.817,"wallFail":0.183,"crashAfter":0,"winIfTook":0.87,"winIfMissed":0,"nMissed":10,"medianMassOverNeed":1.22,"errors":0}  [1237s]
+{"level":20,"arm":"x2off","runs":200,"need":43720,"crashBeforeLine":41,"kept":159,"tookX2":6,"win":0.025,"wallFail":0.975,"crashAfter":0,"winIfTook":0.667,"winIfMissed":0,"nMissed":153,"medianMassOverNeed":0.76,"errors":0}  [1323s]
+
+level  win with x2 (arm A)  win without x2 (arm B)  verdict
+   11        0.955                0.159 (n=182)   reward, not a gate
+   12        0.957                0.487 (n=191)   reward, not a gate
+   13        0.939                0.191 (n=178)   reward, not a gate
+   14         0.95                0.225 (n=182)   reward, not a gate
+   15        0.917                 0.27 (n=185)   reward, not a gate
+   16        0.926                0.006 (n=178)   TOO BINARY
+   17        0.931                0.023 (n=171)   TOO BINARY
+   18        0.897                    0 (n=163)   TOO BINARY
+   19         0.92                    0 (n=171)   TOO BINARY
+   20         0.87                    0 (n=153)   TOO BINARY

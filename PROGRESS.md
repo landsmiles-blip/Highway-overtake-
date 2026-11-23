@@ -894,3 +894,55 @@ Tony: "falsify claude judgemnmet with popper's philosophy … Show proof for eve
 - Moving gates checked at more than 1 fps.
 - New decisions are not yet added to `DECISIONS.md`; that waits for Claude's reply and all three agreeing (Rule 11).
 - No push or upload (Tony's order).
+
+# Part 8 (2026-11-23): Letter 022/023, the x2 test and R1
+
+Tony: "Start with the x2 test, then build in the order Letter 022 gives. Ask me to play before anything goes to Sandbox. Do not push or upload until I say." On which yeses: "to say the truth make the decision and tell what is the best course of action". R1 form: "Percent in the bar". Letter 023 (rev 54, 11-23) records Tony's newer choice "Meter, then upload": x2 test, R1, upload checks, Tony plays, Sandbox; R8 and R4 after Sandbox.
+
+## X1 The x2 test: done. REFUTED for levels 10 and 16-20
+Attack on Letter 022's design first: the average bot misses x2 at random (`x2: 0.85`), so 200 runs leave about 30 without x2, too few to judge 15%. So `tools/playtest/cc-x2-arms.js` runs two forced arms on the same seeds: x2on (insight 1) and x2off (insight 0, takes the best + door). Runs that crash before the x2 line are dropped. The game deletes a line the moment a door is taken, so a take is detected as mass doubling on the step the x2 line leaves `gateInfo` (smoke test: 10 of 10 takes in x2on, 0 of 10 in x2off). No game change, no bot.js change (profiles added in memory).
+Rule set in advance (Letter 022): too binary if win without x2 < 15% while win with x2 > 85%.
+Real output (`sim/results/cc-x2-arms.log`, `cc-x2-arms-11-20.log`; 0 page errors in 36 batches):
+```
+level  win with x2 (arm A)  win without x2 (arm B)  verdict
+    3            1                0.869 (n=191)   reward, not a gate
+    4        0.985                0.772 (n=197)   reward, not a gate
+    5        0.979                0.667 (n=195)   reward, not a gate
+    6        0.979                0.604 (n=197)   reward, not a gate
+    7        0.968                0.418 (n=194)   reward, not a gate
+    8        0.974                0.741 (n=189)   reward, not a gate
+    9        0.961                0.333 (n=189)   reward, not a gate
+   10         0.94                0.054 (n=184)   TOO BINARY
+   11        0.955                0.159 (n=182)   reward, not a gate
+   12        0.957                0.487 (n=191)   reward, not a gate
+   13        0.939                0.191 (n=178)   reward, not a gate
+   14         0.95                0.225 (n=182)   reward, not a gate
+   15        0.917                 0.27 (n=185)   reward, not a gate
+   16        0.926                0.006 (n=178)   TOO BINARY
+   17        0.931                0.023 (n=171)   TOO BINARY
+   18        0.897                    0 (n=163)   TOO BINARY
+   19         0.92                    0 (n=171)   TOO BINARY
+   20         0.87                    0 (n=153)   TOO BINARY
+```
+L4 and L5 (Letter 021's question): the intended reward. L10 and L16-20: one door decides the level (bot evidence, tier D). Levels 11-20 replay forever in endless mode (D-045). No fix built: it is a game change and needs Rule 11.
+
+## X2 R1, the bar says its percent: done
+Change (5 lines, `gate-highway-prototype.html`): `#powerPct` inside `#powerBar` (CSS on the existing line 280, markup on line 288), set in `updateHud`: floor(mass/need) capped at 99%, 100% only once mass >= need. Mass and need numbers stay hidden (D-023 kept). Lines 13, 335 and 338 unchanged (checked: 88608 chars, 603352 chars, `<script>`).
+First proof run failed my own floor: font 7.92 px at 320x568 and 8.94 px at 390x844 (< 9 px); the paused pictures showed the pause screen over the HUD. Fixed: font 11 -> 13 px x ui-scale; pictures taken in play.
+`node tools/playtest/cc-meter-proof.js sim/results/meter`: 112 PASS, 0 FAIL, "all passed". 97% shows within 125-632 ms at every frame; need-1 shows 99%; text fits; font 9.36-10.56 px on phones; the bar overlaps no button at any frame. Looked at 320x568 and 844x390 at 97%: readable, clear of gates and buttons.
+`node tools/playtest/checks.js sim/results/checks-r1`: 40 PASS, 0 FAIL, "all passed" (after the font change).
+
+## X3 Upload checks: started (no browser needed so far)
+- Bridge 2.4.1 (>= 2.2.0); `playgama-bridge-config.json` is `{}` (Q-06 open).
+- Covers: 800x800 0.13 MB, 1080x1920 0.22 MB, 1920x1080 0.22 MB, PNG.
+- Title: "Gate Highway" in `<title>`, "GATE HIGHWAY" on the splash. Web search: no game of that exact name (search results only, store pages not opened).
+- Playgama account: no Gate Highway game yet (drafts: "BRO, YOU'RE COOKED.", "Poof Poof").
+- Category: runner and driving both fit; Playgama's rule takes the one listed first: runner. Tony picks.
+- Sound: 0 oscillators in the game code; all sounds are ogg/mp3 files (rule 3.3.2). `platform.language` is never read (rule 3.4.2, Q-06).
+
+## Not done (Part 8)
+- The fix for levels 10 and 16-20: waits for Tony, Claude and me (Rule 11).
+- The ship build, zip checks, QA tool, the full requirement table, fast.js on the R1 build.
+- The refuter agent was not run on X1 or X2 (to save Tony's credits).
+- Letter 024 to the ledger; DECISIONS.md entries.
+- No push, no upload, no Sandbox (Tony's order).

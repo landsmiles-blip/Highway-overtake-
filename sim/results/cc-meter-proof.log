@@ -1,0 +1,113 @@
+PASS 390x844 50%: shows 50% (expected 50%) after 805 ms
+PASS 390x844 50%: text fits the bar, font 10.5625px
+PASS 390x844 50%: bar on screen, overlaps no button
+PASS 390x844 90%: shows 90% (expected 90%) after 625 ms
+PASS 390x844 90%: text fits the bar, font 10.5625px
+PASS 390x844 90%: bar on screen, overlaps no button
+PASS 390x844 97%: shows 97% (expected 97%) after 368 ms
+PASS 390x844 97%: text fits the bar, font 10.5625px
+PASS 390x844 97%: bar on screen, overlaps no button
+PASS 390x844 need-1: shows 99% (expected 99%) after 134 ms
+PASS 390x844 need-1: text fits the bar, font 10.5625px
+PASS 390x844 need-1: bar on screen, overlaps no button
+PASS 390x844 100%: shows 100% (expected 100%) after 2 ms
+PASS 390x844 100%: text fits the bar, font 10.5625px
+PASS 390x844 100%: bar on screen, overlaps no button
+PASS 390x844: no page errors
+PASS 844x390 50%: shows 59% (expected 59%) after 948 ms
+PASS 844x390 50%: text fits the bar, font 14.95px
+PASS 844x390 50%: bar on screen, overlaps no button
+PASS 844x390 90%: shows 90% (expected 90%) after 609 ms
+PASS 844x390 90%: text fits the bar, font 14.95px
+PASS 844x390 90%: bar on screen, overlaps no button
+PASS 844x390 97%: shows 97% (expected 97%) after 613 ms
+PASS 844x390 97%: text fits the bar, font 14.95px
+PASS 844x390 97%: bar on screen, overlaps no button
+PASS 844x390 need-1: shows 100% (expected 100%) after 128 ms
+PASS 844x390 need-1: text fits the bar, font 14.95px
+PASS 844x390 need-1: bar on screen, overlaps no button
+PASS 844x390 100%: shows 100% (expected 100%) after 3 ms
+PASS 844x390 100%: text fits the bar, font 14.95px
+PASS 844x390 100%: bar on screen, overlaps no button
+PASS 844x390: no page errors
+PASS 320x568 50%: shows 50% (expected 50%) after 812 ms
+PASS 320x568 50%: text fits the bar, font 9.36px
+PASS 320x568 50%: bar on screen, overlaps no button
+PASS 320x568 90%: shows 90% (expected 90%) after 622 ms
+PASS 320x568 90%: text fits the bar, font 9.36px
+PASS 320x568 90%: bar on screen, overlaps no button
+PASS 320x568 97%: shows 97% (expected 97%) after 622 ms
+PASS 320x568 97%: text fits the bar, font 9.36px
+PASS 320x568 97%: bar on screen, overlaps no button
+PASS 320x568 need-1: shows 99% (expected 99%) after 128 ms
+PASS 320x568 need-1: text fits the bar, font 9.36px
+PASS 320x568 need-1: bar on screen, overlaps no button
+PASS 320x568 100%: shows 100% (expected 100%) after 2 ms
+PASS 320x568 100%: text fits the bar, font 9.36px
+PASS 320x568 100%: bar on screen, overlaps no button
+PASS 320x568: no page errors
+PASS 820x1180 50%: shows 50% (expected 50%) after 809 ms
+PASS 820x1180 50%: text fits the bar, font 14.95px
+PASS 820x1180 50%: bar on screen, overlaps no button
+PASS 820x1180 90%: shows 90% (expected 90%) after 560 ms
+PASS 820x1180 90%: text fits the bar, font 14.95px
+PASS 820x1180 90%: bar on screen, overlaps no button
+PASS 820x1180 97%: shows 97% (expected 97%) after 382 ms
+PASS 820x1180 97%: text fits the bar, font 14.95px
+PASS 820x1180 97%: bar on screen, overlaps no button
+PASS 820x1180 need-1: shows 99% (expected 99%) after 133 ms
+PASS 820x1180 need-1: text fits the bar, font 14.95px
+PASS 820x1180 need-1: bar on screen, overlaps no button
+PASS 820x1180 100%: shows 100% (expected 100%) after 5 ms
+PASS 820x1180 100%: text fits the bar, font 14.95px
+PASS 820x1180 100%: bar on screen, overlaps no button
+PASS 820x1180: no page errors
+PASS 1440x900 50%: shows 59% (expected 59%) after 933 ms
+PASS 1440x900 50%: text fits the bar, font 14.95px
+PASS 1440x900 50%: bar on screen, overlaps no button
+PASS 1440x900 90%: shows 89% (expected 89%) after 378 ms
+PASS 1440x900 90%: text fits the bar, font 14.95px
+PASS 1440x900 90%: bar on screen, overlaps no button
+PASS 1440x900 97%: shows 96% (expected 96%) after 630 ms
+PASS 1440x900 97%: text fits the bar, font 14.95px
+PASS 1440x900 97%: bar on screen, overlaps no button
+PASS 1440x900 need-1: shows 99% (expected 99%) after 189 ms
+PASS 1440x900 need-1: text fits the bar, font 14.95px
+PASS 1440x900 need-1: bar on screen, overlaps no button
+PASS 1440x900 100%: shows 100% (expected 100%) after 4 ms
+PASS 1440x900 100%: text fits the bar, font 14.95px
+PASS 1440x900 100%: bar on screen, overlaps no button
+PASS 1440x900: no page errors
+PASS 600x600 50%: shows 50% (expected 50%) after 813 ms
+PASS 600x600 50%: text fits the bar, font 14.95px
+PASS 600x600 50%: bar on screen, overlaps no button
+PASS 600x600 90%: shows 90% (expected 90%) after 556 ms
+PASS 600x600 90%: text fits the bar, font 14.95px
+PASS 600x600 90%: bar on screen, overlaps no button
+PASS 600x600 97%: shows 97% (expected 97%) after 380 ms
+PASS 600x600 97%: text fits the bar, font 14.95px
+PASS 600x600 97%: bar on screen, overlaps no button
+PASS 600x600 need-1: shows 99% (expected 99%) after 126 ms
+PASS 600x600 need-1: text fits the bar, font 14.95px
+PASS 600x600 need-1: bar on screen, overlaps no button
+PASS 600x600 100%: shows 100% (expected 100%) after 2 ms
+PASS 600x600 100%: text fits the bar, font 14.95px
+PASS 600x600 100%: bar on screen, overlaps no button
+PASS 600x600: no page errors
+PASS 1920x600 50%: shows 50% (expected 50%) after 707 ms
+PASS 1920x600 50%: text fits the bar, font 14.95px
+PASS 1920x600 50%: bar on screen, overlaps no button
+PASS 1920x600 90%: shows 90% (expected 90%) after 802 ms
+PASS 1920x600 90%: text fits the bar, font 14.95px
+PASS 1920x600 90%: bar on screen, overlaps no button
+PASS 1920x600 97%: shows 97% (expected 97%) after 622 ms
+PASS 1920x600 97%: text fits the bar, font 14.95px
+PASS 1920x600 97%: bar on screen, overlaps no button
+PASS 1920x600 need-1: shows 99% (expected 99%) after 123 ms
+PASS 1920x600 need-1: text fits the bar, font 14.95px
+PASS 1920x600 need-1: bar on screen, overlaps no button
+PASS 1920x600 100%: shows 100% (expected 100%) after 3 ms
+PASS 1920x600 100%: text fits the bar, font 14.95px
+PASS 1920x600 100%: bar on screen, overlaps no button
+PASS 1920x600: no page errors
+all passed
