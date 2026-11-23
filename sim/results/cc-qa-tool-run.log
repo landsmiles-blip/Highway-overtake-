@@ -1,0 +1,73 @@
+===== logs after ~60 s =====
+
+
+00:01[bridge] Warning: SDK event: PlaygamaBridge v2.4.1 initialized (v2.4.4 available)
+
+00:01[storage] Get data from storage
+
+00:01[storage] Get data from storage
+
+00:01[storage] Get data from storage
+
+00:01[platform] message: level_started
+
+00:01[platform] message: game_ready
+
+00:01 Total loading time: 1.18 s
+
+00:01 Initial download size: 547 KB Everything looks good! This is the optimal size for fast loading and stability on mobile devices.
+
+00:34[platform] message: level_failed
+
+00:34[storage] Set data to storage
+
+00:34[storage] Set data to storage
+
+00:34[storage] Set data to storage
+
+00:34[storage] Set data to storage
+
+00:34[advertisement] interstitial loading
+
+00:35[advertisement] interstitial opened
+
+00:35[platform] Game: paused
+
+00:35[platform] Audio: disabled
+
+Clear logs
+===== requirements ticks =====
+[x] SDK initializes properly
+[x] 'Send message' method is called with the parameter Game Ready
+[x] Interstitial ad loads
+[x] Player progress is saved via bridge.storage methods
+[ ] Gets current language via bridge.platform.language method
+[ ] A rewarded ad loads
+[ ] Bridge social Share
+[ ] Bridge social JoinCommunity
+[ ] Bridge social InviteFriends
+[ ] Bridge social CreatePost
+[ ] Bridge social AddToFavorites
+[ ] Bridge social AddToHomeScreen
+[ ] Bridge social Rate
+[ ] Bridge leaderboard SetScore
+[ ] Bridge leaderboard GetEntries
+[ ] Bridge payments Purchase
+[ ] Bridge dailyRewards ClaimCurrentReward
+[ ] Bridge tasks ClaimReward
+[ ] Bridge achievements Unlock
+[ ] Bridge crossPromo Show
+[ ] Bridge advertisement showBanner
+[ ] The active field scale does not exceed the screen boundaries, and elements are not cut off.
+[ ] Internal elements and texts do not overlap or cover other elements.
+[ ] All pop-up windows have a cross or button to close them.
+[ ] Ads are shown during logical pauses. The ads do not interfere with the gameplay.
+[ ] The reward ad button is tied to text or a button that clearly indicates that the user will now watch an ad for a reward;
+[ ] The reward for watching a rewarded video is an additional bonus to the main game and should not affect the ability to continue the gameplay.
+[ ] When showing full-screen ads (interstitial or rewarded video), the game sound and gameplay is paused.
+[ ] When the game page is minimized on desktop and mobile devices, the sound stops playing.
+[ ] The game is not completely silent.
+[ ] A mute button is implemented in the game.
+[ ] The game doesn't contain technical messages or errors, crashes, or freezes.
+[ ] The game properly save a player's progress
+[ ] The game is playable on mobile

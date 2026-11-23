@@ -1,0 +1,57 @@
+URL https://developer.playgama.com/qa-tool/link?url=http%253A%252F%252Flocalhost%253A5503%252F&sessionId=1795421936746
+--- page text ---
+http://localhost:5503/
+
+Select tool
+Logs
+Requirements List
+Scaling test
+Payments
+Game Storage
+Leaderboards
+Achievements
+Platform Settings
+Advertisement
+Daily Rewards
+Tasks
+
+00:01[bridge] Warning: SDK event: PlaygamaBridge v2.4.1 initialized (v2.4.4 available)
+
+00:01[storage] Get data from storage
+
+00:01[storage] Get data from storage
+
+00:01[storage] Get data from storage
+
+00:01[platform] message: level_started
+
+00:01[platform] message: game_ready
+
+00:01 Total loading time: 1.27 s
+
+00:01 Initial download size: 547 KB Everything looks good! This is the optimal size for fast loading and stability on mobile devices.
+
+Clear logs
+--- frames ---
+https://developer.playgama.com/qa-tool/link?url=http%253A%252F%252Flocalhost%253A5503%252F&sessionId=1795421936746
+about:blank
+about:blank
+about:blank
+about:blank
+about:blank
+about:blank
+https://cm.g.doubleclick.net/partnerpixels?gdpr=0&us_privacy=1---&gpp_sid=-1&url=https%3A%2F%2Fdeveloper.playgama.com%2Fqa-tool%2Flink%3Furl%3Dhttp%25
+https://gum.criteo.com/syncframe?origin=publishertagids&topUrl=developer.playgama.com&gdpr=0&gdpr_consent=&gpp=&gpp_sid=-1#{%22bundle%22:{%22origin%22
+http://localhost:5503/?platform_id=qa_tool&dip=credentialless
+--- console (last 25) ---
+warning: A parser-blocking, cross site (i.e. different eTLD+1) script, https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202611120201/pubads_impl.js, is invoked via document.write. The network requ
+warning: A parser-blocking, cross site (i.e. different eTLD+1) script, https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202611120201/pubads_impl.js, is invoked via document.write. The network requ
+warning: [Smartlook] Smartlook is stopped. Automation framework is detected.
+log: %cNovatiq: %c%s color:blue color:#997300 Novatiq core integration library version: 2.3.cdn
+debug: [oaiq] event queued {eventName: openai::sdk_init, eventId: d64c4cd7-a9eb-4a07-a212-fb62e19e0730, pendingEventCount: 1, initialized: true}
+debug: [oaiq] event queued {eventName: oai::diagnostic, eventId: 827a9c97-2636-49f8-9960-da545f35eeb7, pendingEventCount: 2, initialized: true}
+debug: [oaiq] SDK config telemetry queued {config: automatic_advanced_matching, outcome: enabled}
+debug: [oaiq] queue flush started {reason: scheduler, transport: fetch, eventCount: 2, eventNames: Array(2)}
+warning: Unrecognized feature: 'attribution-reporting'.
+debug: [oaiq] queue flushed {reason: scheduler, transport: fetch, eventCount: 2, eventNames: Array(2)}
+info: %c PlaygamaBridge v2.4.1 initialized.  background: #9747FF; color: white; padding: 1px 6px; border-radius: 4px

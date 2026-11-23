@@ -964,9 +964,34 @@ level  always-x2 arm: win if took x2 now / before   its own misses: n, win now /
 Verdict: the missed-once part PASSES on all six (68-82%, was 0-5%). The "within 3" part FAILS as written on 5 of 6. Cause, from the split: runs that took x2 win the same (-1.8 to +2.2 points); the whole rise is the always-x2 arm's own misses now rescued. So the levels are 2-6 points easier overall for the average bot. Whether that is acceptable is for Claude and Tony (D-040, D-044).
 `checks.js sim/results/checks-catchup`: 40 PASS, 0 FAIL, "all passed".
 
+## X5 Upload checks on build 1.2.0 (R1 + catch-up): done, except Tony's play
+| Check (Letter 023, Playgama rules) | Result | Evidence |
+|---|---|---|
+| Ship build | PASS | `node tools/ship/build.js 1.2.0` exit 0; "stripped 7900 bytes of test code"; URL scan as pinned (`sim/results/cc-build-1.2.0.log`) |
+| Zip size (1.3.1, <= 300 MB) | PASS | zip 3.88 MB (4,072,344 bytes); unpacked 4.76 MB |
+| File count, Latin names, index.html at root (1.3.2) | PASS | 35 files, 0 non-Latin names; first zip entry `index.html` |
+| localStorage / sessionStorage / IndexedDB / cookies (3.2.1) | PASS | 0 / 0 / 0 / 0 in dist/index.html |
+| Escape key (1.5.2) | PASS | 0 |
+| Bridge >= 2.2.0 (1.1.1) | PASS, with a note | 2.4.1; the QA tool says "v2.4.4 available" |
+| Bridge config | `{}` | accepted by the build check and the QA tool (Q-06 half answered) |
+| Covers | PASS | 800x800 0.13 MB, 1080x1920 0.22 MB, 1920x1080 0.22 MB, PNG |
+| Title (3.5.1) | PASS | "Gate Highway" in `<title>`, "GATE HIGHWAY" on the splash; use "Gate Highway" on the form |
+| Name check | THIN | web search: no game of that exact name; nearest "Stargate Highway" (itch.io); store pages not opened |
+| Category | Runner | Tony picked "Runner" |
+| Sound files, not code (3.3.2) | PASS | 0 oscillators; 26 ogg/mp3 files |
+| QA tool: SDK mandatory (4 items) | PASS 4 of 4 | SDK initializes; game_ready; interstitial loads; progress saved via bridge.storage (`sim/results/cc-qa-tool-run.log`) |
+| QA tool: ad at a logical pause, game paused and muted (2.1.3, 2.1.6) | PASS | log: 00:34 level_failed, 4 storage sets, 00:35 interstitial opened, "Game: paused", "Audio: disabled" |
+| QA tool: load | PASS | 1.18 s, 547 KB initial download, "Everything looks good!" |
+| Language via platform.language (3.4.2) | NOT READ | QA tool lists it as optional; English only (Q-06) |
+| Rewarded ad (2.2) | UNTESTED here | no crash in traffic happened in the QA run (Q-04) |
+| Layout, 7 frames incl. 1:1 (1.6) | PASS | checks.js 40/40 (X4) |
+| Hand-ticked UX items in the QA tool | for Tony's play | 13 boxes a person ticks |
+QA tool needed: the dist served on `::` port 5503 (`tools/ship/serve-dist.js`), and the test browser started with Chrome's local-network check off (headless cannot answer the permission prompt). Scripts: `tools/playtest/cc-qa-tool.js`, `cc-qa-tool-run.js`. Pictures: `sim/results/qa/`.
+
 ## Not done (Part 8)
 - Claude has not yet judged the failed "within 3" rule on the catch-up (Letter 025).
-- The ship build, zip checks, QA tool, the full requirement table, fast.js on the R1 build.
+- fast.js on the 1.2.0 build (all levels). Bridge 2.4.4 update (not done: a change, needs agreement).
+- Tony plays the build (phone + PC).
 - The refuter agent was not run on X1 or X2 (to save Tony's credits).
 - Letter 024 to the ledger; DECISIONS.md entries.
 - No push, no upload, no Sandbox (Tony's order).
