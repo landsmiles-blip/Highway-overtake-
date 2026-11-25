@@ -995,3 +995,19 @@ QA tool needed: the dist served on `::` port 5503 (`tools/ship/serve-dist.js`), 
 - The refuter agent was not run on X1 or X2 (to save Tony's credits).
 - Letter 024 to the ledger; DECISIONS.md entries.
 - No push, no upload, no Sandbox (Tony's order).
+
+## Part 9: Letter 028 A, "every pick shows, and stays" (2026-11-25)
+Agreement: Tony picked A, B, C (24 Nov); chat Claude wrote A (Letter 028); Claude Code agreed in Letter 029.
+Change (game, after line 338 only; lines 13, 335, 338 unchanged: 88608, 603352, `<script>`; 3418 -> 3468 lines):
+- Each "+" gate names its part on the sign (small: stripes, skirts, spotlights, twin pipes; mid: bull bar, roof bar, snorkel, scoop, arches, side pipes; big: wing, roll cage, plough, winch, alloys). No numbers on the gates (D-023 kept).
+- Passing it puts that part on the car at once with a scale pop, and it stays. x2 turns on a nitro trail for the rest of the level. "/2" throws the last part off the car. Every level starts as the banger.
+- The tier keeps only the body colour, damage, smoke and spoiler; the tier-based part switching is gone. Sound unchanged.
+`checks.js sim/results/checks-parts`: 40 PASS, "all passed".
+`node tools/playtest/cc-parts-proof.js sim/results/parts-proof` (390x844 and 1440x900):
+```
+PASS level starts with no parts / three picks owned / all three visible / parts still on 1.5 s later
+PASS x2 turns the nitro on / red gate took off the last part / next level starts bare, nitro off / no page errors
+all passed (16 checks)
+```
+Pictures looked at: `sim/results/parts-proof/three-parts-1440x900.png` shows stripes, bull bar and wing on the car; gate signs read "BULL BAR", "WING".
+Not done: a gate line spawned before a pick can offer a part the car already has (mass still counts, no new part shows). The red-gate fly-off picture was not looked at. fast.js not run (D-044: no bot tuning). Tony has not ticked A.

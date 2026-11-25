@@ -1455,29 +1455,62 @@
     upgrades.damage.visible  = t === 0;
     upgrades.smoke.visible   = t === 0;
     playerSpoiler.visible    = t >= 1;
-    upgrades.caps.visible    = t === 1;          // replaced by alloys at 2
-    upgrades.alloys.visible  = t >= 2;
-    upgrades.skirts.visible  = t >= 2;
-    upgrades.lip.visible     = t === 2;          // replaced by the wing at 3
-    upgrades.twin.visible    = t >= 2;
-    upgrades.wing.visible    = t >= 3;
-    upgrades.scoop.visible   = t >= 3;
-    upgrades.stripes.visible = t >= 3;
-    upgrades.bull.visible    = t >= 4;
-    upgrades.roofBar.visible = t >= 4;
-    upgrades.snorkel.visible = t >= 4;
-    upgrades.arches.visible  = t >= 4;
-    upgrades.pipes.visible   = t >= 4;
-    upgrades.plough.visible  = t >= 5;
-    upgrades.cage.visible    = t >= 5;
-    upgrades.winch.visible   = t >= 5;
-    upgrades.spots.visible   = t >= 5;
+    // Letter 028 A: the parts no longer follow the tier. Each "+" gate puts its own part on.
     if(announce && up){
       showToast(TIER_NAMES[t] + '!'); Snd.play('tier');
       shakeTime = Math.max(shakeTime, 0.32);
       popT = POP_TIME;
       flashColor(true);
     }
+  }
+
+  // Letter 028 A: every pick shows, and stays. Pools by gate rank (small, mid, big).
+  const PART_POOL = {
+    1: [['stripes','STRIPES'], ['skirts','SKIRTS'], ['spots','SPOTLIGHTS'], ['twin','TWIN PIPES']],
+    2: [['bull','BULL BAR'], ['roofBar','ROOF BAR'], ['snorkel','SNORKEL'], ['scoop','SCOOP'], ['arches','ARCHES'], ['pipes','SIDE PIPES']],
+    3: [['wing','WING'], ['cage','ROLL CAGE'], ['plough','PLOUGH'], ['winch','WINCH'], ['alloys','ALLOYS']]
+  };
+  let ownedParts = [], nitroOn = false;
+  const partPops = [], flyParts = [];
+  function nextPart(rank){
+    const pool = PART_POOL[rank] || [];
+    for(let i = 0; i < pool.length; i++) if(ownedParts.indexOf(pool[i][0]) < 0) return pool[i];
+    return null;
+  }
+  function showPart(key){
+    const m = upgrades[key]; if(!m || ownedParts.indexOf(key) >= 0) return;
+    m.visible = true; ownedParts.push(key);
+    partPops.push({ mesh:m, t:0 });
+  }
+  function dropPart(){
+    const key = ownedParts.pop(); if(!key) return;
+    const m = upgrades[key]; m.visible = false; m.scale.set(1, 1, 1);
+    const c = m.clone(); c.visible = true;
+    m.updateWorldMatrix(true, false);
+    m.matrixWorld.decompose(c.position, c.quaternion, c.scale);
+    scene.add(c);
+    flyParts.push({ mesh:c, t:0, vx:(Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 2), vy:6, vz:4, spin:6 + Math.random() * 6 });
+  }
+  function resetParts(){
+    ownedParts.forEach(function(k){ upgrades[k].visible = false; upgrades[k].scale.set(1, 1, 1); });
+    ownedParts = []; nitroOn = false; partPops.length = 0;
+    flyParts.forEach(function(f){ scene.remove(f.mesh); }); flyParts.length = 0;
+  }
+  function updateParts(dt){
+    for(let i = partPops.length - 1; i >= 0; i--){
+      const p = partPops[i]; p.t += dt;
+      const k = Math.min(1, p.t / 0.28), s = k < 1 ? 0.2 + 1.15 * Math.sin(k * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) : 1;
+      p.mesh.scale.set(s, s, s);
+      if(k >= 1){ p.mesh.scale.set(1, 1, 1); partPops.splice(i, 1); }
+    }
+    for(let i = flyParts.length - 1; i >= 0; i--){
+      const f = flyParts[i]; f.t += dt;
+      f.vy -= 18 * dt;
+      f.mesh.position.x += f.vx * dt; f.mesh.position.y += f.vy * dt; f.mesh.position.z += f.vz * dt;
+      f.mesh.rotation.x += f.spin * dt; f.mesh.rotation.z += f.spin * 0.7 * dt;
+      if(f.t > 0.9){ scene.remove(f.mesh); flyParts.splice(i, 1); }
+    }
+    if(nitroOn && Math.random() < 0.5) spawnTrail();
   }
 
   const player = {
@@ -1758,7 +1791,7 @@
     const cfg = levelCfg(level);
     mass = 100; distance = 0; linesTaken = 0;
     massShown = 100; goalReached = false;
-    carTier = -1; setCarTier(0, false);
+    carTier = -1; setCarTier(0, false); resetParts();
     player.yaw = 0; camSpeedRatio = 0;
     camera.fov = baseFov; camera.updateProjectionMatrix();
     speed = BASE_SPEED; boostMult = 1; targetBoostMult = 1;
@@ -2237,13 +2270,14 @@
   const gateMatCache = {};
 
   function gateMaterial(def){
-    if(!gateMatCache[def.icon]){
+    const key = def.icon + (def.part ? ':' + def.part : '');
+    if(!gateMatCache[key]){
       const tex = canvasTexture(function(g, w, h){ drawGateFace(g, w, h, def); }, 384, 320);
-      gateMatCache[def.icon] = new THREE.MeshBasicMaterial({
+      gateMatCache[key] = new THREE.MeshBasicMaterial({
         map: tex, transparent:true, side:THREE.DoubleSide, depthWrite:false
       });
     }
-    return gateMatCache[def.icon];
+    return gateMatCache[key];
   }
 
   // No numbers on the gates. The part is the reward, and the colour and arrows say how
@@ -2315,6 +2349,11 @@
       g.moveTo(cx + 92, cy - 112); g.lineTo(cx - 92, cy + 72);
       g.lineWidth = 34; g.strokeStyle = dark; g.stroke();
       g.lineWidth = 22; g.strokeStyle = '#ff2020'; g.stroke();
+    }
+    if (def.partName){                                      // Letter 028 A: the part it gives
+      g.fillStyle = 'rgba(0,0,0,0.72)'; g.fillRect(14, h - 74, w - 28, 60);
+      g.font = 'bold 46px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#ffffff'; g.fillText(def.partName, cx, h - 44, w - 44);
     }
   }
   // cached once: the old code built a fresh MeshStandardMaterial for every
@@ -2390,6 +2429,11 @@
     }
     zAt = bestZ;
 
+    defs = defs.map(function(d){                         // Letter 028 A: each "+" gate names its part
+      if (d.kind !== 'add') return d;
+      const p = nextPart(d.rank);
+      return p ? Object.assign({}, d, { part:p[0], partName:p[1], name:p[1] + '!' }) : d;
+    });
     const lineId = ++gateLineId;
     if (isMulLine) x2LineId = lineId;
     for (let lane = 0; lane < LANES; lane++){
@@ -2473,6 +2517,9 @@
     mass = Math.round(mass);
     const d = mass - before;
     showToast(def.name);
+    if(def.part) showPart(def.part);
+    else if(def.kind === 'mul') nitroOn = true;
+    else if(def.kind === 'div') dropPart();
     if(def.icon === 'turbo') Snd.play('x2'); else if(!def.good) Snd.play('red');
     else Snd.play('door', [1, 1.19, 1.5][def.rank - 1]);
     flashColor(def.good);
@@ -2757,6 +2804,7 @@
     else if(keys['ArrowDown'] || brakeHeld) speed = Math.max(4, speed - 9*dt);
     else speed += ((cap * 0.86) - speed) * Math.min(1, 1.4*dt);
 
+    updateParts(dt);
     // boost decay
     if(boostActive){
       boostTimeLeft -= dt;
@@ -3167,6 +3215,8 @@
     get scaleNow(){ return player.group.scale.y; },
     get scaleXYZ(){ return [player.group.scale.x, player.group.scale.y, player.group.scale.z]; },
     get tierName(){ return TIER_NAMES[Math.max(0,carTier)]; },
+    get ownedParts(){ return ownedParts.slice(); },
+    get nitroOn(){ return nitroOn; },
     get visibleParts(){ return Object.keys(upgrades).filter(function(k){ return upgrades[k].visible; }); },
     get playerX(){ return player.x; },
     get playerZ(){ return player.z; },

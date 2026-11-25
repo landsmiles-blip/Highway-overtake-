@@ -1,0 +1,19 @@
+PASS 390x844: level starts with no parts
+  taken by driving in 2.5 s: wing
+PASS 390x844: three picks owned: wing,bull,stripes
+PASS 390x844: all three visible: wing,stripes,bull
+PASS 390x844: parts still on 1.5 s later
+PASS 390x844: x2 turns the nitro on
+PASS 390x844: red gate took off stripes: wing,bull,stripes -> wing,bull
+PASS 390x844: next level starts bare, nitro off
+PASS 390x844: no page errors 
+PASS 1440x900: level starts with no parts
+  taken by driving in 2.5 s: bull
+PASS 1440x900: three picks owned: bull,wing,stripes
+PASS 1440x900: all three visible: wing,stripes,bull
+PASS 1440x900: parts still on 1.5 s later
+PASS 1440x900: x2 turns the nitro on
+PASS 1440x900: red gate took off stripes: bull,wing,stripes -> bull,wing
+PASS 1440x900: next level starts bare, nitro off
+PASS 1440x900: no page errors 
+all passed
