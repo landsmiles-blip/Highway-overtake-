@@ -1,0 +1,7 @@
+PASS 1440x900: no page errors 
+PASS no part owned twice: 16
+PASS signs ahead offer only parts not on the car: paintPurple,paintBlack,paintBlue,paintYellow,paintPurple
+PASS no line offers the same thing twice: [["paintPurple","paintBlack"],["paintBlue","paintYellow","paintPurple"]]
+PASS with all 15 parts on, the gates offer paint
+PASS drive: no page errors 
+all passed

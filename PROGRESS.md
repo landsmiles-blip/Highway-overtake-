@@ -1011,3 +1011,18 @@ all passed (16 checks)
 ```
 Pictures looked at: `sim/results/parts-proof/three-parts-1440x900.png` shows stripes, bull bar and wing on the car; gate signs read "BULL BAR", "WING".
 Not done: a gate line spawned before a pick can offer a part the car already has (mass still counts, no new part shows). The red-gate fly-off picture was not looked at. fast.js not run (D-044: no bot tuning). Tony has not ticked A.
+
+### Part 9b: my own review of A against Letter 028's card (25 Nov, 16:20)
+Errors found and fixed:
+1. Parts ran out. 15 parts, 10-14 gate lines a level: after 4 small picks, small gates gave nothing. Now a gate borrows from the other sizes, then gives paint.
+2. Paint colours (on the card) were missing. Now 6 paints (blue, green, yellow, purple, black, white) once the parts are used; paint wins over the tier colour; a red gate takes the last paint off.
+3. Gates ahead offered a part already on the car. After each pick, gates still ahead are relabelled.
+4. One gate line could offer the same paint twice. Each line now gets different items.
+5. A level-start order bug: the colour was set before the paint was cleared. Fixed.
+`cc-parts-proof.js`: all passed (21 checks, incl. "no part owned twice: 16", "no line offers the same thing twice"). `checks.js`: 40 PASS, "all passed". Lines 13, 335, 338 unchanged.
+Picture looked at: `sim/results/parts-proof/all-parts-paint-ahead-390x844.png` (green paint, plough, cage, stripes on; gates read PURPLE PAINT, BLACK PAINT).
+Still wrong or unproven (not fixed today):
+- The gate picture is the old size symbol (paint pot / bull bar / engine), not the part: a WING gate shows an engine. Build a Queen's gate shows the item itself. Needs a drawing per part (about 1 h).
+- The flying part after a red gate cannot be seen in the picture taken 0.25 s after; not proven.
+- The tier still pops "TUNED!" etc. beside the part name, two messages at once.
+- Number on the gate: Letter 028 asks for it, D-023 says no numbers. Tony decides.

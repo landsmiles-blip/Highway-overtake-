@@ -1451,7 +1451,7 @@
     if(t === carTier) return;
     const up = t > carTier;
     carTier = t;
-    playerBodyMat.color.setHex(TIER_COLOR[t]);
+    playerBodyMat.color.setHex(paintHex !== null ? paintHex : TIER_COLOR[t]);
     upgrades.damage.visible  = t === 0;
     upgrades.smoke.visible   = t === 0;
     playerSpoiler.visible    = t >= 1;
@@ -1470,20 +1470,53 @@
     2: [['bull','BULL BAR'], ['roofBar','ROOF BAR'], ['snorkel','SNORKEL'], ['scoop','SCOOP'], ['arches','ARCHES'], ['pipes','SIDE PIPES']],
     3: [['wing','WING'], ['cage','ROLL CAGE'], ['plough','PLOUGH'], ['winch','WINCH'], ['alloys','ALLOYS']]
   };
-  let ownedParts = [], nitroOn = false;
+  // when every part is on, the gates give paint (Letter 028 A: "plus paint colours")
+  const PAINTS = [['paintBlue','BLUE PAINT',0x2a6fd8], ['paintGreen','GREEN PAINT',0x2fa84f], ['paintYellow','YELLOW PAINT',0xf2c21b],
+                  ['paintPurple','PURPLE PAINT',0x8a3fd1], ['paintBlack','BLACK PAINT',0x22252b], ['paintWhite','WHITE PAINT',0xe8e8e8]];
+  let ownedParts = [], nitroOn = false, paintHex = null;
   const partPops = [], flyParts = [];
-  function nextPart(rank){
-    const pool = PART_POOL[rank] || [];
-    for(let i = 0; i < pool.length; i++) if(ownedParts.indexOf(pool[i][0]) < 0) return pool[i];
+  // the rank's own pool first, then the others, so a gate never runs out of a part to give
+  function nextPart(rank, skip){
+    const order = rank === 1 ? [1, 2, 3] : rank === 2 ? [2, 1, 3] : [3, 2, 1];
+    const free = function(k){ return ownedParts.indexOf(k) < 0 && (!skip || skip.indexOf(k) < 0); };
+    for(let r = 0; r < order.length; r++){
+      const pool = PART_POOL[order[r]];
+      for(let i = 0; i < pool.length; i++) if(free(pool[i][0])) return pool[i];
+    }
+    for(let i = 0; i < PAINTS.length; i++) if(free(PAINTS[i][0])) return PAINTS[i];
     return null;
   }
+  function setPaint(){
+    paintHex = null;
+    for(let i = ownedParts.length - 1; i >= 0; i--){
+      const p = PAINTS.find(function(x){ return x[0] === ownedParts[i]; });
+      if(p){ paintHex = p[2]; break; }
+    }
+    playerBodyMat.color.setHex(paintHex !== null ? paintHex : TIER_COLOR[Math.max(0, carTier)]);
+  }
   function showPart(key){
-    const m = upgrades[key]; if(!m || ownedParts.indexOf(key) >= 0) return;
+    if(ownedParts.indexOf(key) >= 0) return;
+    if(key.indexOf('paint') === 0){ ownedParts.push(key); setPaint(); return; }
+    const m = upgrades[key]; if(!m) return;
     m.visible = true; ownedParts.push(key);
     partPops.push({ mesh:m, t:0 });
   }
+  // after a pick, gates still ahead that offer a part you now have get the next free one
+  function relabelGates(){
+    const taken = [];
+    gates.forEach(function(g){
+      if(g.used || !g.def.part) return;
+      if(ownedParts.indexOf(g.def.part) < 0 && taken.indexOf(g.def.part) < 0){ taken.push(g.def.part); return; }
+      const p = nextPart(g.def.rank, taken);
+      if(!p) return;
+      taken.push(p[0]);
+      g.def = Object.assign({}, g.def, { part:p[0], partName:p[1], name:p[1] + '!' });
+      g.group.children[0].material = gateMaterial(g.def);
+    });
+  }
   function dropPart(){
     const key = ownedParts.pop(); if(!key) return;
+    if(key.indexOf('paint') === 0){ setPaint(); return; }
     const m = upgrades[key]; m.visible = false; m.scale.set(1, 1, 1);
     const c = m.clone(); c.visible = true;
     m.updateWorldMatrix(true, false);
@@ -1493,7 +1526,7 @@
   }
   function resetParts(){
     ownedParts.forEach(function(k){ upgrades[k].visible = false; upgrades[k].scale.set(1, 1, 1); });
-    ownedParts = []; nitroOn = false; partPops.length = 0;
+    ownedParts = []; nitroOn = false; partPops.length = 0; paintHex = null;
     flyParts.forEach(function(f){ scene.remove(f.mesh); }); flyParts.length = 0;
   }
   function updateParts(dt){
@@ -1791,7 +1824,7 @@
     const cfg = levelCfg(level);
     mass = 100; distance = 0; linesTaken = 0;
     massShown = 100; goalReached = false;
-    carTier = -1; setCarTier(0, false); resetParts();
+    resetParts(); carTier = -1; setCarTier(0, false);
     player.yaw = 0; camSpeedRatio = 0;
     camera.fov = baseFov; camera.updateProjectionMatrix();
     speed = BASE_SPEED; boostMult = 1; targetBoostMult = 1;
@@ -2429,9 +2462,11 @@
     }
     zAt = bestZ;
 
+    const lineParts = [];
     defs = defs.map(function(d){                         // Letter 028 A: each "+" gate names its part
       if (d.kind !== 'add') return d;
-      const p = nextPart(d.rank);
+      const p = nextPart(d.rank, lineParts);
+      if (p) lineParts.push(p[0]);
       return p ? Object.assign({}, d, { part:p[0], partName:p[1], name:p[1] + '!' }) : d;
     });
     const lineId = ++gateLineId;
@@ -2517,7 +2552,7 @@
     mass = Math.round(mass);
     const d = mass - before;
     showToast(def.name);
-    if(def.part) showPart(def.part);
+    if(def.part){ showPart(def.part); relabelGates(); }
     else if(def.kind === 'mul') nitroOn = true;
     else if(def.kind === 'div') dropPart();
     if(def.icon === 'turbo') Snd.play('x2'); else if(!def.good) Snd.play('red');
