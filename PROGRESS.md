@@ -1037,3 +1037,16 @@ Agreement: Letter 028 (chat Claude), Tony's "A2 or what do you think" (26 Nov), 
 `checks.js sim/results/checks-target`: "all passed" (40). `cc-parts-proof.js`: "all passed".
 Pictures looked at: level3-card at 390x844 and 320x568 (card readable, clear of the buttons); win-2-stars at 1920x600 (2 gold stars, "RALLY: ✓ WING ✓ SPOTLIGHTS ✗ STRIPES"). Two faults found in the pictures and fixed: the empty tick drew as "‹›" (font), the card sat on top of the win screen.
 Not done: the target is text, not a 3D picture of the car; the gate picture is still the size symbol; Tony has not ticked A2; B, C, D.
+
+## Part 11: self-review of A + A2 (Popper attack, 26 Nov 14:00-14:40; Tony: "attack your work, fight it")
+Tony's questions, answered from the code:
+- Levels: endless. 20 built levels; from 21 the layouts of 11-20 repeat with the same size need (`layoutSlot`, D-058 era). So 23 = layout 13. Intentional, but repetitive: that is item D.
+- Targets: every level from 2 (was 3) has one. 10 cars, not 10 levels.
+Attacks and results (`tools/playtest/cc-target-reach.js`: real game, real time, steers into starred gates, traffic cleared every 100 ms so only the gates are tested):
+1. "A player can build the target" -> SURVIVES: levels 2-13 and 23, all 3 target parts offered every level, 3 stars every level, size 144-184% of need, 0 page errors (`sim/results/cc-target-reach.log`).
+2. "Starting a level is safe" -> REFUTED, fixed: once the car had paint (POLICE wants white paint, level 5), the next level start threw `Cannot set properties of undefined` in `resetParts` (paint has no mesh). Bug since 545e4a3, reachable on level 5 since A2. My earlier proofs never started a level after paint. Fixed: skip keys with no mesh.
+3. "Each level is a different job" -> REFUTED, fixed: targets cycled every 10 levels, so level 13 = level 3 (RALLY). A first fix (shift by one per round) made levels 10-12 and 13-15 the same three cars: refuted by printing the sequence, not shipped. Final: each round of 10 is a seeded shuffle, never starting with the car that ended the round before; 200 levels checked, 0 repeats back to back, 0 identical rounds.
+4. "The goal shows early enough" -> REFUTED, fixed: the first target came at level 3 (~70 s in); Build a Queen shows one by level 2 (Letter 028). Now level 2.
+5. "Stars mean something" -> UNTESTABLE here: a chaser with no traffic gets 3 stars every level, so stars may be too easy; only real players with traffic can say. Also stars are not saved anywhere and unlock nothing (B, the map, is where they would show).
+6. Not changed (Rule 11): the interstitial ad still opens on the win screen, over the stars.
+After the fixes: target proof "all passed", parts proof "all passed", checks.js 40/40 "all passed" (one earlier run printed nothing; rerun with the output saved: `sim/results/checks-target/run.log`).
