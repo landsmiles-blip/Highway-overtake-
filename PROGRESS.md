@@ -1026,3 +1026,14 @@ Still wrong or unproven (not fixed today):
 - The flying part after a red gate cannot be seen in the picture taken 0.25 s after; not proven.
 - The tier still pops "TUNED!" etc. beside the part name, two messages at once.
 - Number on the gate: Letter 028 asks for it, D-023 says no numbers. Tony decides.
+
+## Part 10: Letter 028 A2, a target car every level (2026-11-26, before the Thu 17:00 cut line)
+Agreement: Letter 028 (chat Claude), Tony's "A2 or what do you think" (26 Nov), my plan.
+- From level 3, a corner card under the size bar: "BUILD: <name>" and 3 parts (10 targets: RALLY, MONSTER, POLICE, DESERT RAIDER, FIRE TRUCK, STREET RACER, SNOW PLOUGH, SAFARI, DRAG CAR, BEAST), ticked live as the parts go on. Levels 1-2 have none.
+- About 6 lines in 10, one gate offers a missing target part, with a gold star and gold name.
+- Win screen: 1-3 stars (1 for clearing, 2 for two matches, 3 for all) and the 3 parts with a tick or a cross. Win or lose still runs on size. `progression_completed` telemetry carries `stars` and `target`.
+- The card hides behind every end screen and comes back on a revive or a new level. Lines 13, 335, 338 unchanged.
+`cc-target-proof.js sim/results/target-proof` (390x844, 1920x600, 320x568): 42 PASS, "all passed" (`run.log`).
+`checks.js sim/results/checks-target`: "all passed" (40). `cc-parts-proof.js`: "all passed".
+Pictures looked at: level3-card at 390x844 and 320x568 (card readable, clear of the buttons); win-2-stars at 1920x600 (2 gold stars, "RALLY: ✓ WING ✓ SPOTLIGHTS ✗ STRIPES"). Two faults found in the pictures and fixed: the empty tick drew as "‹›" (font), the card sat on top of the win screen.
+Not done: the target is text, not a 3D picture of the car; the gate picture is still the size symbol; Tony has not ticked A2; B, C, D.

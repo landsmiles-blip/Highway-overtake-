@@ -1,0 +1,46 @@
+PASS 390x844: level 1 has no target card
+PASS 390x844: level 3 RALLY, level 4 MONSTER
+PASS 390x844: card on screen [8,58,130,130]
+PASS 390x844: card covers no button 
+  starred gates ahead after 2.5 s: wing,spots,stripes
+PASS 390x844: 0 target parts on -> card ticks 0
+PASS 390x844: 0 matched -> 1 stars (want 1), ticks 0/3
+PASS 390x844: card hidden behind the win screen
+PASS 390x844: 2 target parts on -> card ticks 2
+PASS 390x844: 2 matched -> 2 stars (want 2), ticks 2/1
+PASS 390x844: card hidden behind the win screen
+PASS 390x844: 3 target parts on -> card ticks 3
+PASS 390x844: 3 matched -> 3 stars (want 3), ticks 3/0
+PASS 390x844: card hidden behind the win screen
+PASS 390x844: no page errors 
+PASS 1920x600: level 1 has no target card
+PASS 1920x600: level 3 RALLY, level 4 MONSTER
+PASS 1920x600: card on screen [12,74,134,146]
+PASS 1920x600: card covers no button 
+  starred gates ahead after 2.5 s: stripes,wing,spots,wing
+PASS 1920x600: 0 target parts on -> card ticks 0
+PASS 1920x600: 0 matched -> 1 stars (want 1), ticks 0/3
+PASS 1920x600: card hidden behind the win screen
+PASS 1920x600: 2 target parts on -> card ticks 2
+PASS 1920x600: 2 matched -> 2 stars (want 2), ticks 2/1
+PASS 1920x600: card hidden behind the win screen
+PASS 1920x600: 3 target parts on -> card ticks 3
+PASS 1920x600: 3 matched -> 3 stars (want 3), ticks 3/0
+PASS 1920x600: card hidden behind the win screen
+PASS 1920x600: no page errors 
+PASS 320x568: level 1 has no target card
+PASS 320x568: level 3 RALLY, level 4 MONSTER
+PASS 320x568: card on screen [7,54,129,126]
+PASS 320x568: card covers no button 
+  starred gates ahead after 2.5 s: stripes,spots,wing
+PASS 320x568: 0 target parts on -> card ticks 0
+PASS 320x568: 0 matched -> 1 stars (want 1), ticks 0/3
+PASS 320x568: card hidden behind the win screen
+PASS 320x568: 2 target parts on -> card ticks 2
+PASS 320x568: 2 matched -> 2 stars (want 2), ticks 2/1
+PASS 320x568: card hidden behind the win screen
+PASS 320x568: 3 target parts on -> card ticks 3
+PASS 320x568: 3 matched -> 3 stars (want 3), ticks 3/0
+PASS 320x568: card hidden behind the win screen
+PASS 320x568: no page errors 
+all passed
