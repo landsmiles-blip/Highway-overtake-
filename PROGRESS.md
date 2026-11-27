@@ -1057,3 +1057,11 @@ Tony played 8f826ec (26 Nov): the target came all at the start; Build a Queen ha
 - Spikes: from level 4, one lane between gate lines (20% + 3% a level, max 50%). Hit: lose the last part and 15% of size, no crash.
 Proof (27 Nov 08:38): checks.js 40 PASS 0 FAIL "all passed"; cc-target-proof "all passed"; cc-parts-proof "all passed"; probe (`sim/results/cc-target-reach3.log`): level 4 3/3 offered at 3/43/78%, level 9 3/3 at 1/41/80%, level 13 3/3 at 1/53/74% (2 stars: 3 spike hits took a part), 0 page errors.
 Pictures looked at: `sim/results/target-proof/spikes-forced-390x844.png` (striped strips across a lane, visible; thin) and `spikes-390x844.png` (card and HUD fine).
+
+## Part 13: build 1.3.1 (27 Nov 2026, Tony's yes 13:03; chat Claude's brief): three changes, form filled, upload
+Form saved (Playgama): title, category runner, EN, desktop + Android + iOS, both orientations (evidence: checks.js passes 390x844, 844x390 and the other 5 frames), description, how to play, story. Covers untouched.
+Changes (game, after line 338; lines 13, 335, 338 unchanged):
+a) Ads: the interstitial now opens when the player presses "Level N" (win) or "Try again" (loss), not over the stars or the loss screen. No timers or gap of our own; the Bridge decides. Second chance untouched.
+b) Level 1 only: the wall needs no more than the starting car (barricade need = min(need, 100)); levels 2+ unchanged. Real run, no steering, no gates: "SMASHED THROUGH COINS + 50 Level 2", 0 page errors. Note: the bar still reads about 17% at that wall (bar uses the old need).
+c) Non-touch devices: the hint reads "ARROW KEYS or DRAG to steer" (set from the script; line 303 is before the guarded line).
+checks.js: 40 PASS 0 FAIL "all passed" (`sim/results/checks-131/run.log`). Not run (credits): target proof, parts proof, QA tool on 1.3.1.

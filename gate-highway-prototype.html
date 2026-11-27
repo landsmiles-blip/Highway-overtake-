@@ -2085,6 +2085,7 @@
   const STEER_KEY_SPEED = 15;                 // world units per second
   const hintEl = document.getElementById('controlsHint');
   let hintGone = false;
+  if(!(('ontouchstart' in window) || navigator.maxTouchPoints > 0)) hintEl.textContent = 'ARROW KEYS or DRAG to steer';
   function hideHint(){ if(hintGone) return; hintGone = true; hintEl.classList.add('gone'); }
   let dragging = false, lastPointerX = 0;
 
@@ -2740,7 +2741,7 @@
     const group = makeBarricadeMesh(cfg.need);
     group.position.set(0, 0, z);
     scene.add(group);
-    barricade = { z:z, group:group, need:cfg.need, resolved:false };
+    barricade = { z:z, group:group, need:(level === 1 ? Math.min(cfg.need, 100) : cfg.need), resolved:false };   // level 1 forgiving: a player who takes no gate still smashes
   }
 
   // THE PAYOFF MOMENT. Version 1 hid the wall and shook the camera, which was
@@ -2845,9 +2846,10 @@
       '</div>' +
       teaserLine(level + 1) +
       '<button id="nextBtn">Level ' + (level + 1) + '</button>';
-    overlay.style.display = 'flex'; Platform.ad();   // level won: a natural pause before the next one
+    overlay.style.display = 'flex';
     document.getElementById('nextBtn').addEventListener('click', function(){
       Snd.play('click');
+      Platform.ad();   // level won: the ad opens on "next", after the stars were seen (Bridge decides if one shows)
       level += 1;
       startLevel();
       overlay.style.display = 'none';
@@ -2931,10 +2933,11 @@
         '<div class="board wide"><span class="label">COINS</span><span class="value">' + coins + '</span></div>' +
         '</div>' +
         '<button id="retryBtn">Try again</button>';
-      overlay.style.display = 'flex'; Platform.ad();   // level lost: a natural pause before the retry
+      overlay.style.display = 'flex';
       targetCard.style.display = 'none';
       document.getElementById('retryBtn').addEventListener('click', function(){
         Snd.play('click');
+        Platform.ad();   // level lost: the ad opens on "Try again", not on the loss screen itself
         startLevel();
         overlay.style.display = 'none';
       });
