@@ -6,7 +6,7 @@ PASS level 5: before the first gate a bus is only a bump
 PASS level 5: test setup: car crashed before halfway
 PASS level 5: halfway through and far behind, a bus wrecks you
 PASS level 20: test setup: car crashed before halfway
-PASS level 20: smashing a bus costs real mass (largest hit 439, need 43720)
+PASS level 20: smashing a bus costs real mass (largest hit 441, need 43720)
 PASS endless: levels 21, 30 and 31 use the layouts of 11, 20 and 11
 PASS endless: level 21 starts and runs as level 21 with level 11's need ({"level":21,"state":"playing","need":6530,"need11":6530})
 PASS endless: no page errors at level 21

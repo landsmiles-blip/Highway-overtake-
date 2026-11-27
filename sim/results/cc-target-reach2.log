@@ -1,0 +1,13 @@
+1
+<script>
+{"level":2,"target":"RALLY","offered":"3/3","stars":3,"gotAtPct":"4/40/87","spikeHits":0,"sizePct":153,"state":"over","lines":10,"secs":34}
+{"level":3,"target":"MONSTER","offered":"3/3","stars":3,"gotAtPct":"3/39/75","spikeHits":0,"sizePct":144,"state":"over","lines":10,"secs":34}
+{"level":4,"target":"POLICE","offered":"3/3","stars":3,"gotAtPct":"3/36/78","spikeHits":1,"sizePct":122,"state":"over","lines":11,"secs":34}
+{"level":6,"target":"FIRE TRUCK","offered":"3/3","stars":3,"gotAtPct":"1/46/78","spikeHits":0,"sizePct":140,"state":"over","lines":11,"secs":34}
+{"level":9,"target":"SAFARI","offered":"2/3","stars":2,"gotAtPct":"1/42","spikeHits":1,"sizePct":152,"state":"over","lines":12,"secs":34}
+{"level":13,"target":"POLICE","offered":"3/3","stars":3,"gotAtPct":"10/38/74","spikeHits":0,"sizePct":156,"state":"over","lines":13,"secs":34}
+{"level":23,"target":"BEAST","offered":"3/3","stars":3,"gotAtPct":"10/45/74","spikeHits":3,"sizePct":136,"state":"over","lines":13,"secs":34}
+page errors: 0
+16:33
+
+[exited with code 0]

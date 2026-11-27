@@ -2,7 +2,7 @@ PASS 390x844: level 1 has no target card
 PASS 390x844: level 3 MONSTER, level 4 POLICE
 PASS 390x844: card on screen [8,58,152,130]
 PASS 390x844: card covers no button 
-  starred gates ahead after 2.5 s: arches,alloys
+  starred gates ahead after 2.5 s: roofBar
 PASS 390x844: 0 target parts on -> card ticks 0
 PASS 390x844: 0 matched -> 1 stars (want 1), ticks 0/3
 PASS 390x844: card hidden behind the win screen
@@ -17,7 +17,7 @@ PASS 1920x600: level 1 has no target card
 PASS 1920x600: level 3 MONSTER, level 4 POLICE
 PASS 1920x600: card on screen [12,74,156,146]
 PASS 1920x600: card covers no button 
-  starred gates ahead after 2.5 s: alloys
+  starred gates ahead after 2.5 s: roofBar
 PASS 1920x600: 0 target parts on -> card ticks 0
 PASS 1920x600: 0 matched -> 1 stars (want 1), ticks 0/3
 PASS 1920x600: card hidden behind the win screen
@@ -32,7 +32,7 @@ PASS 320x568: level 1 has no target card
 PASS 320x568: level 3 MONSTER, level 4 POLICE
 PASS 320x568: card on screen [7,54,151,126]
 PASS 320x568: card covers no button 
-  starred gates ahead after 2.5 s: roofBar,alloys
+  starred gates ahead after 2.5 s: roofBar
 PASS 320x568: 0 target parts on -> card ticks 0
 PASS 320x568: 0 matched -> 1 stars (want 1), ticks 0/3
 PASS 320x568: card hidden behind the win screen

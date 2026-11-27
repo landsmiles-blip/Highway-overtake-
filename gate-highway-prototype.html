@@ -1574,7 +1574,7 @@
     gates.forEach(function(g){
       if(g.used || !g.def.part) return;
       if(ownedParts.indexOf(g.def.part) < 0 && taken.indexOf(g.def.part) < 0){ taken.push(g.def.part); return; }
-      const p = nextPart(g.def.rank, taken);
+      const p = nextPart(g.def.rank, taken.concat(targetMissing()));   // target parts come only through the paced offer
       if(!p) return;
       taken.push(p[0]);
       g.def = Object.assign({}, g.def, { part:p[0], partName:p[1], name:p[1] + '!', target: !!(target && target[1].indexOf(p[0]) >= 0) });
@@ -1592,7 +1592,43 @@
     scene.add(c);
     flyParts.push({ mesh:c, t:0, vx:(Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 2), vy:6, vz:4, spin:6 + Math.random() * 6 });
   }
+  const spikes = [];
+  let spikeGeo = null, spikeMat = null;
+  function spawnSpikes(z){
+    if(level < 4 || Math.random() > Math.min(0.5, 0.2 + (level - 4) * 0.03)) return;
+    if(!spikeGeo){
+      spikeGeo = new THREE.BoxGeometry(LANE_W * 0.86, 0.14, 0.9);
+      const tex = canvasTexture(function(c, w, h){
+        c.fillStyle = '#1a1a1a'; c.fillRect(0, 0, w, h);
+        for(let i = 0; i < 16; i++){ c.fillStyle = i % 2 ? '#ffcc00' : '#e02020'; c.fillRect(i * w / 16, 0, w / 16, h * 0.3); c.fillRect(i * w / 16, h * 0.7, w / 16, h * 0.3); }
+        c.fillStyle = '#d8dee6';
+        for(let i = 0; i < 12; i++){ const x = (i + 0.5) * w / 12; c.beginPath(); c.moveTo(x - 9, h * 0.68); c.lineTo(x, h * 0.32); c.lineTo(x + 9, h * 0.68); c.fill(); }
+      }, 256, 64);
+      spikeMat = new THREE.MeshStandardMaterial({ map:tex, roughness:0.6, metalness:0.3 });
+    }
+    const lane = Math.floor(Math.random() * LANES);
+    const m = new THREE.Mesh(spikeGeo, spikeMat);
+    m.position.set(laneCenters[lane], 0.07, z);
+    scene.add(m);
+    spikes.push({ mesh:m, x:laneCenters[lane], z:z, hit:false });
+  }
+  function updateSpikes(){
+    for(let i = spikes.length - 1; i >= 0; i--){
+      const sp = spikes[i];
+      if(!sp.hit && state === 'playing' && Math.abs(player.z - sp.z) < player.halfLen + 0.45 && Math.abs(player.x - sp.x) < LANE_W * 0.43 + player.halfW * 0.6){
+        sp.hit = true;
+        dropPart();
+        mass = Math.max(10, Math.round(mass * 0.85));
+        applyMassScale(false, true);
+        showToast('SPIKES! PART LOST'); Snd.play('red'); flashColor(false);
+        shakeTime = Math.max(shakeTime, 0.25);
+        window.__spikeHits = (window.__spikeHits || 0) + 1;
+      }
+      if(sp.z > player.z + 12){ scene.remove(sp.mesh); spikes.splice(i, 1); }
+    }
+  }
   function resetParts(){
+    spikes.forEach(function(sp){ scene.remove(sp.mesh); }); spikes.length = 0;
     ownedParts.forEach(function(k){ if(!upgrades[k]) return; upgrades[k].visible = false; upgrades[k].scale.set(1, 1, 1); });   // paint has no mesh
     ownedParts = []; nitroOn = false; partPops.length = 0; paintHex = null;
     target = targetFor(level); levelStars = 0; updateTargetCard();
@@ -1613,6 +1649,7 @@
       if(f.t > 0.9){ scene.remove(f.mesh); flyParts.splice(i, 1); }
     }
     if(nitroOn && Math.random() < 0.5) spawnTrail();
+    updateSpikes();
   }
 
   const player = {
@@ -2541,12 +2578,16 @@
     const lineParts = [];
     const miss = targetMissing().filter(function(k){ return !gates.some(function(g){ return !g.used && g.def.part === k; }); });
     const addIdx = defs.map(function(d, i){ return d.kind === 'add' ? i : -1; }).filter(function(i){ return i >= 0; });
-    const tIdx = (miss.length && addIdx.length && Math.random() < 0.6) ? addIdx[Math.floor(Math.random() * addIdx.length)] : -1;
+    // Tony, 26 Nov: the target came all at once at the start; Build a Queen spreads it over the level.
+    // So the k-th target part is offered only from about k x 40% of the level.s gate lines.
+    const tHave = target ? target[1].length - targetMissing().length + targetMissing().length - miss.length : 0;   // on the car + on gates ahead
+    const tOpen = lineIndex >= Math.round(tHave * cfg.gateCount * 0.4);   // lines 0, ~40%, ~80% (a third each came too early: probe)
+    const tIdx = (tOpen && miss.length && addIdx.length && (tHave >= 2 || Math.random() < 0.75))   /* the last part is always offered once its window opens (level 9 got 2 of 3) */ ? addIdx[Math.floor(Math.random() * addIdx.length)] : -1;
     defs = defs.map(function(d, i){                      // Letter 028 A: each "+" gate names its part
       if (d.kind !== 'add') return d;
       let p = null;
       if (i === tIdx){ const k = miss[Math.floor(Math.random() * miss.length)]; p = [k, partLabel(k)]; }
-      else p = nextPart(d.rank, lineParts.concat(miss));
+      else p = nextPart(d.rank, lineParts.concat(targetMissing()));   // target parts only through the paced offer
       if (p) lineParts.push(p[0]);
       return p ? Object.assign({}, d, { part:p[0], partName:p[1], name:p[1] + '!', target: !!(target && target[1].indexOf(p[0]) >= 0) }) : d;
     });
@@ -3000,6 +3041,7 @@
     const gateStopZ = (barricade ? barricade.z : -Infinity) + 60;
     while(nextGateZ > gateStopZ && (player.z - 130) <= nextGateZ){
       spawnGatePair(nextGateZ, gateIndex++);
+      if (gateIndex < levelCfg(level).gateCount) spawnSpikes(nextGateZ - gateSpacing * 0.5);
       nextGateZ -= gateSpacing;
     }
 

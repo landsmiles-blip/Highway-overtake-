@@ -1050,3 +1050,10 @@ Attacks and results (`tools/playtest/cc-target-reach.js`: real game, real time, 
 5. "Stars mean something" -> UNTESTABLE here: a chaser with no traffic gets 3 stars every level, so stars may be too easy; only real players with traffic can say. Also stars are not saved anywhere and unlock nothing (B, the map, is where they would show).
 6. Not changed (Rule 11): the interstitial ad still opens on the win screen, over the stars.
 After the fixes: target proof "all passed", parts proof "all passed", checks.js 40/40 "all passed" (one earlier run printed nothing; rerun with the output saved: `sim/results/checks-target/run.log`).
+
+## Part 12: Tony's play notes built (26-27 Nov): target spread over the level, spikes, last target part always offered
+Tony played 8f826ec (26 Nov): the target came all at the start; Build a Queen has obstacles that undo your work (scissors). Details and reasoning: ledger Letter 031.
+- Spread: the k-th target part is offered from about k x 40% of the gate lines (counting parts on the car and on gates ahead); ordinary and relabelled gates never carry target parts. The last part is always offered once its window opens (27 Nov; level 9 had got 2 of 3).
+- Spikes: from level 4, one lane between gate lines (20% + 3% a level, max 50%). Hit: lose the last part and 15% of size, no crash.
+Proof (27 Nov 08:38): checks.js 40 PASS 0 FAIL "all passed"; cc-target-proof "all passed"; cc-parts-proof "all passed"; probe (`sim/results/cc-target-reach3.log`): level 4 3/3 offered at 3/43/78%, level 9 3/3 at 1/41/80%, level 13 3/3 at 1/53/74% (2 stars: 3 spike hits took a part), 0 page errors.
+Pictures looked at: `sim/results/target-proof/spikes-forced-390x844.png` (striped strips across a lane, visible; thin) and `spikes-390x844.png` (card and HUD fine).
