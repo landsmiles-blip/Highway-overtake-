@@ -3560,7 +3560,7 @@
   // performance_sample (Playgama telemetry guide): frame times from active, visible, unpaused play only,
   // one aggregated sample per 30 s of such play. A frame counts only if the frame before it was active too,
   // so a pause, a hidden tab or a result screen never becomes one long frozen frame. Counts are per window.
-  const BUILD_VERSION = '1.1.0';
+  const BUILD_VERSION = '1.3.1';
   const Perf = {
     ft: [], active: 0, start: 0, prevActive: false,
     frame: function(now, rawMs){

@@ -1065,3 +1065,7 @@ a) Ads: the interstitial now opens when the player presses "Level N" (win) or "T
 b) Level 1 only: the wall needs no more than the starting car (barricade need = min(need, 100)); levels 2+ unchanged. Real run, no steering, no gates: "SMASHED THROUGH COINS + 50 Level 2", 0 page errors. Note: the bar still reads about 17% at that wall (bar uses the old need).
 c) Non-touch devices: the hint reads "ARROW KEYS or DRAG to steer" (set from the script; line 303 is before the guarded line).
 checks.js: 40 PASS 0 FAIL "all passed" (`sim/results/checks-131/run.log`). Not run (credits): target proof, parts proof, QA tool on 1.3.1.
+
+## 1.3.1 version string fix (30 Nov 2026)
+Audit found `BUILD_VERSION` still '1.1.0' (goes into telemetry build_version). Changed to '1.3.1' (one token, line 3563).
+checks.js re-run after the edit: 40 PASS 0 FAIL, "all passed" (`sim/results/checks-131b.log`). Level-1 smash run is the one recorded above (no steering, no gates: SMASHED THROUGH); not repeated.
